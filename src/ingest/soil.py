@@ -3,9 +3,10 @@ import pandas as pd
 import duckdb
 
 def main():
-    url = "https://api.open-meteo.com/v1/forecast?latitude=-22.38&longitude=27.58&past_days=7&daily=temperature_2m_max,temperature_2m_min&timezone=Africa/Gaborone"
+    # Switched to archive-api for a full year (2025) and added precipitation_sum!
+    url = "https://archive-api.open-meteo.com/v1/archive?latitude=-22.38&longitude=27.58&start_date=2025-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Africa/Gaborone"
     
-    print("Fetching real temperature data for Serowe, Botswana...")
+    print("Fetching a full year of historical weather and rainfall for Serowe...")
     response = requests.get(url)
 
     if response.status_code == 200:
@@ -18,15 +19,14 @@ def main():
         con = duckdb.connect(db_path)
         
         # 2. Save the DataFrame into a table called 'weather'
-        # (We drop the old table first so we don't get errors running it twice)
         con.execute("DROP TABLE IF EXISTS weather")
         con.execute("CREATE TABLE weather AS SELECT * FROM df")
         
-        print("\nData saved to local database!")
+        print("\nFull year of data saved to local database!")
         
-        # 3. Read it back using SQL to prove it worked
-        print("\nReading back from the database using SQL:")
-        print(con.sql("SELECT * FROM weather"))
+        # 3. Read a small sample back to prove it worked
+        print("\nSample of the new data (first 5 days):")
+        print(con.sql("SELECT * FROM weather LIMIT 5"))
         
         con.close()
     else:
@@ -34,3 +34,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
