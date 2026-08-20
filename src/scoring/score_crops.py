@@ -2,88 +2,97 @@ import duckdb
 import pandas as pd
 
 
-def daily_score(temp, min_t, opt_min, opt_max, max_t):
-    """
-    Score one day of temperature for one crop.
-
-    10 = perfect temperature
-    5 to 10 = acceptable but not perfect
-    0 = outside survivable range
-    """
-
+def climate_score(temp, min_t, opt_min, opt_max, max_t):
+    """Score a temperature using the sliding scale."""
     if opt_min <= temp <= opt_max:
         return 10.0
-
     if min_t <= temp < opt_min:
         span = max(opt_min - min_t, 0.1)
         return 5.0 + 5.0 * ((temp - min_t) / span)
-
     if opt_max < temp <= max_t:
         span = max(max_t - opt_max, 0.1)
         return 5.0 + 5.0 * ((max_t - temp) / span)
-
     return 0.0
 
 
 def main():
-    # 1. Connect to the database
     db_path = "data/crop_data.duckdb"
-    con = duckdb.connect(db_path, read_only=True)
+    # Removed read_only=True because we need to save a new table!
+    con = duckdb.connect(db_path)
 
-    # 2. Load the weather data and calculate average temperature
     weather_df = con.sql("SELECT * FROM weather").fetchdf()
+    crop_rules_df = con.sql("SELECT * FROM crop_rules").fetchdf()
 
     if weather_df.empty:
-        print("No weather data found in the database.")
+        print("No weather data found.")
         con.close()
         return
 
-    weather_df['avg_temp'] = (
-        weather_df['temperature_2m_max'] + weather_df['temperature_2m_min']
-    ) / 2
+    # 1. Prepare daily data
+    weather_df['avg_temp'] = (weather_df['temperature_2m_max'] + weather_df['temperature_2m_min']) / 2
+    weather_df['time'] = pd.to_datetime(weather_df['time'])
+    weather_df = weather_df.set_index('time')
 
-    # 3. Load the crop rules
-    crop_rules_df = con.sql("SELECT * FROM crop_rules").fetchdf()
+    # 2. Resample to Monthly Averages
+    monthly_df = weather_df.resample('MS').mean().dropna()
 
-    print("--- Daily Average Temps ---")
-    print(weather_df[['time', 'avg_temp']])
-    print("\n--- Evaluating Crops against the Rules ---")
+    print("--- Calculating Monthly Recommendations ---")
+    all_results = []
 
-    results = []
-    avg_temps = weather_df['avg_temp'].tolist()
+    # 3. Loop through every month
+    for month_date, row in monthly_df.iterrows():
+        month_name = month_date.strftime('%B')
+        month_number = month_date.month
+        month_temp = row['avg_temp']
+        month_rain = row['precipitation_sum']
 
-    # 4. Loop through every crop in our database
-    for index, rule in crop_rules_df.iterrows():
-        crop_name = rule['crop_name']
-        min_t = rule['min_temp']
-        opt_min = rule['optimal_min']
-        opt_max = rule['optimal_max']
-        max_t = rule['max_temp']
+        # 4. Loop through every crop for this specific month
+        for index, rule in crop_rules_df.iterrows():
+            crop_name = rule['crop_name']
+            min_t = rule['min_temp']
+            opt_min = rule['optimal_min']
+            opt_max = rule['optimal_max']
+            max_t = rule['max_temp']
+            drought_tol = rule['drought_tolerance']
 
-        daily_scores = []
+            score = climate_score(month_temp, min_t, opt_min, opt_max, max_t)
 
-        # Check every day's temperature against this crop's rules
-        for temp in avg_temps:
-            daily_scores.append(
-                daily_score(temp, min_t, opt_min, opt_max, max_t)
-            )
+            # Drought Month Penalty
+            if month_rain < 1.0 and score > 0:
+                # Penalty ranges from 10% (tolerance=0.9) to 70% (tolerance=0.3)
+                penalty = 1.0 - drought_tol
+                score = score * (1 - penalty * 0.7)
 
-        # Calculate the overall score for the stored period
-        final_score = sum(daily_scores) / len(daily_scores)
-        results.append({"crop": crop_name, "score": final_score})
-        print(f"{crop_name}: {final_score:.2f} out of 10")
+            all_results.append({
+                "month_number": month_number,
+                "month": month_name,
+                "crop": crop_name,
+                "score": round(score, 2),
+                "avg_temp": round(month_temp, 1),
+                "avg_rain": round(month_rain, 1)
+            })
 
-    # 5. Find the winner
-    results_df = pd.DataFrame(results)
-    winner = results_df.loc[results_df['score'].idxmax()]
+    # 5. Create a DataFrame (spreadsheet) from our results
+    results_df = pd.DataFrame(all_results)
 
-    print(
-        f"\n🏆 The best crop for the selected period is: "
-        f"{winner['crop']} with a score of {winner['score']:.2f}!"
-    )
+    # 6. Save the DataFrame into a new DuckDB table
+    con.execute("DROP TABLE IF EXISTS monthly_recommendations")
+    con.execute("CREATE TABLE monthly_recommendations AS SELECT * FROM results_df")
+    print("✅ Results saved to database table: 'monthly_recommendations'\n")
+
+    # 7. Find and print the absolute best crop for each month
+    print("--- Best Crop For Each Month ---")
+    
+    # Sort by score descending, then grab the highest score for each month_number
+    results_df = results_df.sort_values(by='score', ascending=False)
+    best_per_month = results_df.loc[results_df.groupby('month_number')['score'].idxmax()]
+    best_per_month = best_per_month.sort_values('month_number')
+
+    for index, row in best_per_month.iterrows():
+        print(f"{row['month']}: {row['crop']} (Score: {row['score']})")
 
     con.close()
 
 
 if __name__ == "__main__":
-    main()  
+    main()

@@ -25,8 +25,8 @@ def main():
         print("\nFull year of data saved to local database!")
         
         # 3. Read a small sample back to prove it worked
-        print("\nSample of the new data (first 5 days):")
-        print(con.sql("SELECT * FROM weather LIMIT 5"))
+        print("\nSample of the new data (365 days):")
+        print(con.sql("SELECT * FROM weather LIMIT 365"))
         
         con.close()
     else:
