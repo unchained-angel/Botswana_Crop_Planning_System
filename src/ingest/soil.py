@@ -1,36 +1,51 @@
+import argparse
 import requests
 import pandas as pd
 import duckdb
 
+LOCATIONS = {
+    "serowe": (-22.38, 27.58),
+    "gaborone": (-24.65, 25.91),
+    "francistown": (-21.17, 27.51),
+    "maun": (-19.99, 23.42),
+}
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Fetch historical weather data")
+    parser.add_argument("--location", type=str, default="serowe", choices=list(LOCATIONS.keys()))
+    parser.add_argument("--year", type=int, default=2025, help="Year to fetch (archive API requires past years)")
+    return parser.parse_args()
+
 def main():
-    # Switched to archive-api for a full year (2025) and added precipitation_sum!
-    url = "https://archive-api.open-meteo.com/v1/archive?latitude=-22.38&longitude=27.58&start_date=2025-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Africa/Gaborone"
+    args = parse_args()
+    lat, lon = LOCATIONS[args.location]
     
-    print("Fetching a full year of historical weather and rainfall for Serowe...")
+    # Dynamically build the URL using the CLI arguments
+    url = f"https://archive-api.open-meteo.com/v1/archive?latitude={lat}&longitude={lon}&start_date={args.year}-01-01&end_date={args.year}-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto"
+    
+    print(f"🌍 Fetching {args.year} weather data for {args.location.title()}...")
     response = requests.get(url)
 
     if response.status_code == 200:
         data = response.json()
-        daily_data = data["daily"]
-        df = pd.DataFrame(daily_data)
         
-        # 1. Connect to the DuckDB database file
+        if "daily" not in data:
+            print("❌ No data returned. The year might be in the future or invalid.")
+            return
+
+        df = pd.DataFrame(data["daily"])
+        
         db_path = "data/crop_data.duckdb"
         con = duckdb.connect(db_path)
         
-        # 2. Save the DataFrame into a table called 'weather'
         con.execute("DROP TABLE IF EXISTS weather")
         con.execute("CREATE TABLE weather AS SELECT * FROM df")
         
-        print("\nFull year of data saved to local database!")
-        
-        # 3. Read a small sample back to prove it worked
-        print("\nSample of the new data (365 days):")
-        print(con.sql("SELECT * FROM weather LIMIT 365"))
-        
+        print(f"✅ {args.year} data for {args.location.title()} saved to database!\n")
+        print(con.sql("SELECT * FROM weather LIMIT 5"))
         con.close()
     else:
-        print(f"Failed. Status code: {response.status_code}")
+        print(f"❌ Failed. Status code: {response.status_code}")
 
 if __name__ == "__main__":
     main()
