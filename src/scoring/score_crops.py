@@ -15,9 +15,47 @@ def climate_score(temp, min_t, opt_min, opt_max, max_t):
     return 0.0
 
 
+def find_planting_windows(results_df, threshold=7.0):
+    """Find consecutive months where a crop scores above the threshold."""
+    windows = []
+
+    for crop in results_df['crop'].unique():
+        crop_data = results_df[results_df['crop'] == crop].copy()
+
+        # Filter months where score meets the threshold
+        good_months = crop_data[crop_data['score'] >= threshold].sort_values('month_number')
+
+        if good_months.empty:
+            continue
+
+        month_numbers = good_months['month_number'].tolist()
+        month_names = good_months['month'].tolist()
+        scores = good_months['score'].tolist()
+
+        # Group consecutive months into windows
+        start_idx = 0
+        for i in range(1, len(month_numbers) + 1):
+            # Detect break in sequence or end of list
+            if i == len(month_numbers) or month_numbers[i] != month_numbers[i - 1] + 1:
+                window_months = month_names[start_idx:i]
+                window_scores = scores[start_idx:i]
+                avg_score = sum(window_scores) / len(window_scores)
+
+                windows.append({
+                    'crop': crop,
+                    'start_month': window_months[0],
+                    'end_month': window_months[-1],
+                    'avg_score': round(avg_score, 2),
+                    'duration_months': len(window_months)
+                })
+
+                start_idx = i
+
+    return pd.DataFrame(windows)
+
+
 def main():
     db_path = "data/crop_data.duckdb"
-    # Removed read_only=True because we need to save a new table!
     con = duckdb.connect(db_path)
 
     weather_df = con.sql("SELECT * FROM weather").fetchdf()
@@ -29,7 +67,9 @@ def main():
         return
 
     # 1. Prepare daily data
-    weather_df['avg_temp'] = (weather_df['temperature_2m_max'] + weather_df['temperature_2m_min']) / 2
+    weather_df['avg_temp'] = (
+        weather_df['temperature_2m_max'] + weather_df['temperature_2m_min']
+    ) / 2
     weather_df['time'] = pd.to_datetime(weather_df['time'])
     weather_df = weather_df.set_index('time')
 
@@ -39,14 +79,13 @@ def main():
     print("--- Calculating Monthly Recommendations ---")
     all_results = []
 
-    # 3. Loop through every month
+    # 3. Loop through every month and every crop
     for month_date, row in monthly_df.iterrows():
         month_name = month_date.strftime('%B')
         month_number = month_date.month
         month_temp = row['avg_temp']
         month_rain = row['precipitation_sum']
 
-        # 4. Loop through every crop for this specific month
         for index, rule in crop_rules_df.iterrows():
             crop_name = rule['crop_name']
             min_t = rule['min_temp']
@@ -57,9 +96,8 @@ def main():
 
             score = climate_score(month_temp, min_t, opt_min, opt_max, max_t)
 
-            # Drought Month Penalty
+            # Drought Month Penalty (scaled by tolerance)
             if month_rain < 1.0 and score > 0:
-                # Penalty ranges from 10% (tolerance=0.9) to 70% (tolerance=0.3)
                 penalty = 1.0 - drought_tol
                 score = score * (1 - penalty * 0.7)
 
@@ -72,24 +110,41 @@ def main():
                 "avg_rain": round(month_rain, 1)
             })
 
-    # 5. Create a DataFrame (spreadsheet) from our results
+    # 4. Save results to database
     results_df = pd.DataFrame(all_results)
-
-    # 6. Save the DataFrame into a new DuckDB table
     con.execute("DROP TABLE IF EXISTS monthly_recommendations")
     con.execute("CREATE TABLE monthly_recommendations AS SELECT * FROM results_df")
     print("✅ Results saved to database table: 'monthly_recommendations'\n")
 
-    # 7. Find and print the absolute best crop for each month
+    # 5. Print best crop per month
     print("--- Best Crop For Each Month ---")
-    
-    # Sort by score descending, then grab the highest score for each month_number
     results_df = results_df.sort_values(by='score', ascending=False)
     best_per_month = results_df.loc[results_df.groupby('month_number')['score'].idxmax()]
     best_per_month = best_per_month.sort_values('month_number')
 
     for index, row in best_per_month.iterrows():
         print(f"{row['month']}: {row['crop']} (Score: {row['score']})")
+
+    # 6. Find and display planting windows
+    print("\n--- Planting Windows (Score >= 7.0) ---")
+    windows_df = find_planting_windows(results_df, threshold=7.0)
+
+    if windows_df.empty:
+        print("No suitable planting windows found.")
+    else:
+        # Sort by average score descending
+        windows_df = windows_df.sort_values('avg_score', ascending=False)
+
+        for index, row in windows_df.iterrows():
+            if row['start_month'] == row['end_month']:
+                duration = f"{row['start_month']}"
+            else:
+                duration = f"{row['start_month']} – {row['end_month']}"
+
+            print(
+                f"{row['crop']}: Plant {duration} "
+                f"({row['duration_months']} month(s), Avg Score: {row['avg_score']})"
+            )
 
     con.close()
 
