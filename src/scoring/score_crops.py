@@ -1,5 +1,41 @@
+import argparse
 import duckdb
 import pandas as pd
+
+# Location registry: maps names to (latitude, longitude)
+LOCATIONS = {
+    "serowe": (-22.38, 27.58),
+    "gaborone": (-24.65, 25.91),
+    "francistown": (-21.17, 27.51),
+    "maun": (-19.99, 23.42),
+}
+
+
+def parse_args():
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Crop suitability scoring for Botswana agriculture"
+    )
+    parser.add_argument(
+        "--location",
+        type=str,
+        default="serowe",
+        choices=list(LOCATIONS.keys()),
+        help="Location to analyze (default: serowe)"
+    )
+    parser.add_argument(
+        "--year",
+        type=int,
+        default=2025,
+        help="Year of weather data to analyze (default: 2025)"
+    )
+    parser.add_argument(
+        "--threshold",
+        type=float,
+        default=7.0,
+        help="Minimum score for planting windows (default: 7.0)"
+    )
+    return parser.parse_args()
 
 
 def climate_score(temp, min_t, opt_min, opt_max, max_t):
@@ -21,8 +57,6 @@ def find_planting_windows(results_df, threshold=7.0):
 
     for crop in results_df['crop'].unique():
         crop_data = results_df[results_df['crop'] == crop].copy()
-
-        # Filter months where score meets the threshold
         good_months = crop_data[crop_data['score'] >= threshold].sort_values('month_number')
 
         if good_months.empty:
@@ -32,10 +66,8 @@ def find_planting_windows(results_df, threshold=7.0):
         month_names = good_months['month'].tolist()
         scores = good_months['score'].tolist()
 
-        # Group consecutive months into windows
         start_idx = 0
         for i in range(1, len(month_numbers) + 1):
-            # Detect break in sequence or end of list
             if i == len(month_numbers) or month_numbers[i] != month_numbers[i - 1] + 1:
                 window_months = month_names[start_idx:i]
                 window_scores = scores[start_idx:i]
@@ -48,13 +80,19 @@ def find_planting_windows(results_df, threshold=7.0):
                     'avg_score': round(avg_score, 2),
                     'duration_months': len(window_months)
                 })
-
                 start_idx = i
 
     return pd.DataFrame(windows)
 
 
 def main():
+    args = parse_args()
+
+    # Display analysis header
+    lat, lon = LOCATIONS[args.location]
+    print(f"=== Crop Suitability Report: {args.location.title()}, Botswana ({args.year}) ===")
+    print(f"Coordinates: {lat}, {lon} | Planting Threshold: {args.threshold}\n")
+
     db_path = "data/crop_data.duckdb"
     con = duckdb.connect(db_path)
 
@@ -126,13 +164,12 @@ def main():
         print(f"{row['month']}: {row['crop']} (Score: {row['score']})")
 
     # 6. Find and display planting windows
-    print("\n--- Planting Windows (Score >= 7.0) ---")
-    windows_df = find_planting_windows(results_df, threshold=7.0)
+    print(f"\n--- Planting Windows (Score >= {args.threshold}) ---")
+    windows_df = find_planting_windows(results_df, threshold=args.threshold)
 
     if windows_df.empty:
         print("No suitable planting windows found.")
     else:
-        # Sort by average score descending
         windows_df = windows_df.sort_values('avg_score', ascending=False)
 
         for index, row in windows_df.iterrows():
