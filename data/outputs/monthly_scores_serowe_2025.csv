@@ -1,0 +1,49 @@
+month_number,month,crop,score,avg_temp,avg_rain
+1,January,Pearl Millet,9.83,24.6,5.7
+1,January,LabLab,10.0,24.6,5.7
+1,January,Faba Feed,5.45,24.6,5.7
+1,January,Safflower,10.0,24.6,5.7
+2,February,Pearl Millet,10.0,26.1,5.4
+2,February,LabLab,10.0,26.1,5.4
+2,February,Faba Feed,0.0,26.1,5.4
+2,February,Safflower,8.93,26.1,5.4
+3,March,Pearl Millet,9.3,25.7,0.2
+3,March,LabLab,6.5,25.7,0.2
+3,March,Faba Feed,0.0,25.7,0.2
+3,March,Safflower,7.98,25.7,0.2
+4,April,Pearl Millet,8.99,24.1,0.6
+4,April,LabLab,6.5,24.1,0.6
+4,April,Faba Feed,2.99,24.1,0.6
+4,April,Safflower,8.6,24.1,0.6
+5,May,Pearl Millet,7.47,19.9,0.0
+5,May,LabLab,6.5,19.9,0.0
+5,May,Faba Feed,5.1,19.9,0.0
+5,May,Safflower,8.6,19.9,0.0
+6,June,Pearl Millet,6.12,16.1,0.0
+6,June,LabLab,5.74,16.1,0.0
+6,June,Faba Feed,5.1,16.1,0.0
+6,June,Safflower,8.6,16.1,0.0
+7,July,Pearl Millet,6.69,17.7,0.0
+7,July,LabLab,6.38,17.7,0.0
+7,July,Faba Feed,5.1,17.7,0.0
+7,July,Safflower,8.6,17.7,0.0
+8,August,Pearl Millet,7.72,20.6,0.0
+8,August,LabLab,6.5,20.6,0.0
+8,August,Faba Feed,4.81,20.6,0.0
+8,August,Safflower,8.6,20.6,0.0
+9,September,Pearl Millet,9.3,26.2,0.0
+9,September,LabLab,6.5,26.2,0.0
+9,September,Faba Feed,0.0,26.2,0.0
+9,September,Safflower,7.55,26.2,0.0
+10,October,Pearl Millet,9.3,27.6,0.2
+10,October,LabLab,6.5,27.6,0.2
+10,October,Faba Feed,0.0,27.6,0.2
+10,October,Safflower,6.34,27.6,0.2
+11,November,Pearl Millet,9.81,24.5,3.6
+11,November,LabLab,10.0,24.5,3.6
+11,November,Faba Feed,5.49,24.5,3.6
+11,November,Safflower,10.0,24.5,3.6
+12,December,Pearl Millet,9.86,24.6,7.3
+12,December,LabLab,10.0,24.6,7.3
+12,December,Faba Feed,5.37,24.6,7.3
+12,December,Safflower,10.0,24.6,7.3
