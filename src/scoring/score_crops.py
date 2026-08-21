@@ -53,12 +53,34 @@ def climate_score(temp, min_t, opt_min, opt_max, max_t):
     return 0.0
 
 
+def soil_score(ph, sand_pct, crop_ph_min, crop_ph_max, crop_sand_max):
+    """Score soil suitability for a crop (0-10)."""
+
+    # pH Score
+    if crop_ph_min <= ph <= crop_ph_max:
+        ph_score = 10.0
+    elif ph < crop_ph_min:
+        distance = crop_ph_min - ph
+        ph_score = max(0, 10.0 - (distance * 5.0))
+    else:
+        distance = ph - crop_ph_max
+        ph_score = max(0, 10.0 - (distance * 5.0))
+
+    # Sand Score
+    if sand_pct <= crop_sand_max:
+        sand_score = 10.0
+    else:
+        overshoot = sand_pct - crop_sand_max
+        sand_score = max(0, 10.0 - (overshoot * 0.5))
+
+    return (ph_score + sand_score) / 2
+
+
 def get_cycle_scores(monthly_results_df):
     """Group monthly scores into cycles and rank crops per cycle."""
     cycle_results = []
 
     for cycle_name, months in CYCLES.items():
-        # Filter months belonging to this cycle
         cycle_data = monthly_results_df[
             monthly_results_df['month_number'].isin(months)
         ]
@@ -66,14 +88,15 @@ def get_cycle_scores(monthly_results_df):
         if cycle_data.empty:
             continue
 
-        # Average score per crop across the cycle's months
         crop_averages = cycle_data.groupby(
             ['crop', 'crop_category']
-        )['score'].mean().reset_index()
+        ).agg({
+            'final_score': 'mean',
+            'weather_score': 'mean',
+            'soil_score': 'first'
+        }).reset_index()
 
-        crop_averages = crop_averages.sort_values('score', ascending=False)
-
-        # Take top 3 crops
+        crop_averages = crop_averages.sort_values('final_score', ascending=False)
         top_crops = crop_averages.head(3)
 
         for rank, (_, row) in enumerate(top_crops.iterrows(), 1):
@@ -82,7 +105,9 @@ def get_cycle_scores(monthly_results_df):
                 'rank': rank,
                 'crop': row['crop'],
                 'crop_category': row['crop_category'],
-                'avg_score': round(row['score'], 2)
+                'avg_score': round(row['final_score'], 2),
+                'weather_score': round(row['weather_score'], 2),
+                'soil_score': round(row['soil_score'], 2)
             })
 
     return pd.DataFrame(cycle_results)
@@ -94,13 +119,11 @@ def get_rotation_note(category):
 
 def get_paddock_plan(cycle_results_df):
     """Generate a 3-year paddock rotation from top crops."""
-    # Get unique top crops across all cycles, ordered by average score
     top_crops = cycle_results_df[
         cycle_results_df['rank'] == 1
     ].drop_duplicates(subset='crop').head(3)
 
     if len(top_crops) < 3:
-        # Fill with rank 2 crops if we don't have 3 unique top crops
         extra = cycle_results_df[
             cycle_results_df['rank'] == 2
         ].drop_duplicates(subset='crop')
@@ -117,7 +140,6 @@ def get_paddock_plan(cycle_results_df):
 
     paddocks = []
     for i in range(3):
-        # Rotate: each paddock starts at a different crop
         rotated = crop_list[i:] + crop_list[:i]
         paddocks.append({
             'paddock': f'Paddock {i + 1}',
@@ -129,18 +151,27 @@ def get_paddock_plan(cycle_results_df):
     return pd.DataFrame(paddocks)
 
 
-def print_report_header(region_info, year, threshold, crop_count):
+def print_report_header(region_info, year, threshold, crop_count, soil_info):
     width = 62
-    print("\n" + "═" * width)
+    print("\n" + "=" * width)
     print(f"  CROP SUITABILITY REPORT — REGION {region_info['region_id']}")
     print(f"  {region_info['region_name']} ({region_info['koppen_code']})")
-    print("═" * width)
+    print("=" * width)
     print(f"  Districts: {region_info['districts']}")
     print(f"  Year: {year} | Threshold: {threshold} | Crops: {crop_count}")
-    print("═" * width)
+
+    if soil_info is not None:
+        print(f"  Soil: pH {soil_info['ph']:.1f} | "
+              f"Sand {soil_info['sand_pct']:.0f}% | "
+              f"Clay {soil_info['clay_pct']:.0f}% | "
+              f"{soil_info['texture']}")
+    else:
+        print(f"  Soil: No data (run: python -m src.ingest.soil --region X)")
+
+    print("=" * width)
 
 
-def print_cycle_report(cycle_results_df, threshold):
+def print_cycle_report(cycle_results_df, threshold, has_soil):
     for cycle_name in CYCLES.keys():
         cycle_data = cycle_results_df[
             cycle_results_df['cycle'] == cycle_name
@@ -156,13 +187,20 @@ def print_cycle_report(cycle_results_df, threshold):
 
         for _, row in cycle_data.iterrows():
             rank_label = "Best" if row['rank'] == 1 else f"Alt {row['rank'] - 1}"
-            print(
-                f"  {rank_label:<6} {row['crop']:<25} "
-                f"({row['crop_category']:<20}) "
-                f"Score: {row['avg_score']:.1f}"
-            )
 
-        # Rotation note based on the top crop
+            if has_soil:
+                print(
+                    f"  {rank_label:<6} {row['crop']:<25} "
+                    f"Score: {row['avg_score']:.1f} "
+                    f"(W:{row['weather_score']:.1f} S:{row['soil_score']:.1f})"
+                )
+            else:
+                print(
+                    f"  {rank_label:<6} {row['crop']:<25} "
+                    f"({row['crop_category']:<20}) "
+                    f"Score: {row['avg_score']:.1f}"
+                )
+
         top_crop = cycle_data.iloc[0]
         rotation_note = get_rotation_note(top_crop['crop_category'])
         print(f"  🔄 Rotation: {rotation_note}")
@@ -192,15 +230,12 @@ def export_csv(cycle_results_df, monthly_results_df, paddock_df, region_id, year
     output_dir = "data/outputs"
     os.makedirs(output_dir, exist_ok=True)
 
-    # Export cycle recommendations
     cycle_path = f"{output_dir}/cycle_recommendations_region{region_id}_{year}.csv"
     cycle_results_df.to_csv(cycle_path, index=False)
 
-    # Export monthly scores
     monthly_path = f"{output_dir}/monthly_scores_region{region_id}_{year}.csv"
     monthly_results_df.to_csv(monthly_path, index=False)
 
-    # Export paddock plan
     paddock_path = f"{output_dir}/paddock_rotation_region{region_id}_{year}.csv"
     if paddock_df is not None:
         paddock_df.to_csv(paddock_path, index=False)
@@ -223,20 +258,33 @@ def main():
     ).fetchdf()
 
     if region_df.empty:
-        print(f"  ❌ Region {args.region} not found. Run seed script first.")
+        print(f"  ❌ Region {args.region} not found.")
         con.close()
         return
 
     region_info = region_df.iloc[0].to_dict()
 
-    # 2. Load weather data
+    # 2. Load soil data (optional)
+    soil_info = None
+    has_soil = False
+    try:
+        soil_df = con.sql(
+            f"SELECT * FROM soil_data WHERE region_id = '{args.region}'"
+        ).fetchdf()
+        if not soil_df.empty:
+            soil_info = soil_df.iloc[0].to_dict()
+            has_soil = True
+    except Exception:
+        pass
+
+    # 3. Load weather data
     weather_df = con.sql("SELECT * FROM weather").fetchdf()
     if weather_df.empty:
         print("  ❌ No weather data. Run: python -m src.ingest.weather")
         con.close()
         return
 
-    # 3. Load crops filtered by region
+    # 4. Load crops filtered by region
     all_crops_df = con.sql("SELECT * FROM crop_rules").fetchdf()
     region_crops_df = all_crops_df[
         all_crops_df['suitable_regions'].apply(
@@ -249,10 +297,11 @@ def main():
         con.close()
         return
 
-    # 4. Display header
-    print_report_header(region_info, args.year, args.threshold, len(region_crops_df))
+    # 5. Display header
+    print_report_header(region_info, args.year, args.threshold,
+                        len(region_crops_df), soil_info)
 
-    # 5. Prepare weather data
+    # 6. Prepare weather data
     weather_df['avg_temp'] = (
         weather_df['temperature_2m_max'] + weather_df['temperature_2m_min']
     ) / 2
@@ -260,7 +309,7 @@ def main():
     weather_df = weather_df.set_index('time')
     monthly_df = weather_df.resample('MS').mean().dropna()
 
-    # 6. Score every crop for every month
+    # 7. Score every crop for every month
     all_results = []
     for month_date, row in monthly_df.iterrows():
         month_name = month_date.strftime('%B')
@@ -276,45 +325,61 @@ def main():
             max_t = rule['max_temp']
             drought_tol = rule['drought_tolerance']
 
-            score = climate_score(month_temp, min_t, opt_min, opt_max, max_t)
+            # Weather score
+            w_score = climate_score(month_temp, min_t, opt_min, opt_max, max_t)
 
-            if month_rain < 1.0 and score > 0:
+            if month_rain < 1.0 and w_score > 0:
                 penalty = 1.0 - drought_tol
-                score = score * (1 - penalty * 0.7)
+                w_score = w_score * (1 - penalty * 0.7)
+
+            # Soil score
+            if has_soil:
+                s_score = soil_score(
+                    soil_info['ph'],
+                    soil_info['sand_pct'],
+                    rule['ph_min'],
+                    rule['ph_max'],
+                    rule['sand_max']
+                )
+                final = (w_score * 0.7) + (s_score * 0.3)
+            else:
+                s_score = 0.0
+                final = w_score
 
             all_results.append({
                 "month_number": month_number,
                 "month": month_name,
                 "crop": crop_name,
                 "crop_category": rule['crop_category'],
-                "score": round(score, 2),
+                "weather_score": round(w_score, 2),
+                "soil_score": round(s_score, 2),
+                "final_score": round(final, 2),
                 "avg_temp": round(month_temp, 1),
                 "avg_rain": round(month_rain, 1)
             })
 
     monthly_results_df = pd.DataFrame(all_results)
 
-    # 7. Save monthly results to database
+    # 8. Save to database
     con.execute("DROP TABLE IF EXISTS monthly_recommendations")
     con.execute("CREATE TABLE monthly_recommendations AS SELECT * FROM monthly_results_df")
 
-    # 8. Group into cycles and rank
+    # 9. Group into cycles and rank
     cycle_results_df = get_cycle_scores(monthly_results_df)
-
-    # Filter by threshold
     cycle_results_df = cycle_results_df[
         cycle_results_df['avg_score'] >= args.threshold
     ]
 
-    # 9. Generate paddock rotation plan
+    # 10. Generate paddock rotation
     paddock_df = get_paddock_plan(cycle_results_df)
 
-    # 10. Display reports
-    print_cycle_report(cycle_results_df, args.threshold)
+    # 11. Display reports
+    print_cycle_report(cycle_results_df, args.threshold, has_soil)
     print_paddock_plan(paddock_df)
 
-    # 11. Export CSV files
-    export_csv(cycle_results_df, monthly_results_df, paddock_df, args.region, args.year)
+    # 12. Export CSV
+    export_csv(cycle_results_df, monthly_results_df, paddock_df,
+               args.region, args.year)
 
     con.close()
 

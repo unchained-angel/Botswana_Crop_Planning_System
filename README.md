@@ -54,3 +54,8 @@ Then reload the database:
     │   ├── scoring/score_crops.py # Cycle scoring and rotation logic
     │   └── storage/seed_crops.py  # Database seeder
     └── README.md
+
+## v2.1 Updates: Soil Integration
+- **ISRIC SoilGrids Integration:** Fetches topsoil pH, sand/clay content, and organic carbon for each region.
+- **Soil Suitability Scoring:** Blends weather and soil scores (70% weather / 30% soil) to penalise crops planted in incompatible soils (e.g., Maize in highly sandy soils).
+- **Depth Fallback:** Automatically falls back to the next available depth if topsoil is masked by the API.
