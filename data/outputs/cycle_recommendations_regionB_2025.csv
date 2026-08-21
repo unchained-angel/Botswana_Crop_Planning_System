@@ -1,0 +1,11 @@
+cycle,rank,crop,crop_category,avg_score
+Cycle 1: Summer (Nov-Feb),1,Grain Sorghum,Cereal,10.0
+Cycle 1: Summer (Nov-Feb),2,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0
+Cycle 1: Summer (Nov-Feb),3,Pearl Millet,Cereal,10.0
+Cycle 2: Autumn (Mar-May),1,Safflower,Oilseed,8.9
+Cycle 2: Autumn (Mar-May),2,Grain Sorghum,Cereal,8.1
+Cycle 2: Autumn (Mar-May),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.1
+Cycle 3: Winter (Jun-Aug),1,Safflower,Oilseed,8.3
+Cycle 4: Spring (Sep-Oct),1,Grain Sorghum,Cereal,9.39
+Cycle 4: Spring (Sep-Oct),2,Mennonite Sweet Sorghum,Dual-Purpose Cereal,9.39
+Cycle 4: Spring (Sep-Oct),3,Pearl Millet,Cereal,9.34

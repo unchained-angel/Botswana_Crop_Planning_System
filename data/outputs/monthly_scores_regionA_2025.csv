@@ -1,143 +1,143 @@
 month_number,month,crop,crop_category,score,avg_temp,avg_rain
-1,January,Pearl Millet,Cereal,9.5,23.7,6.0
-1,January,Grain Sorghum,Cereal,9.57,23.7,6.0
-1,January,Mennonite Sweet Sorghum,Dual-Purpose Cereal,9.57,23.7,6.0
+1,January,Pearl Millet,Cereal,10.0,23.7,6.0
+1,January,Grain Sorghum,Cereal,10.0,23.7,6.0
+1,January,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,23.7,6.0
 1,January,Maize,Cereal,10.0,23.7,6.0
 1,January,Cowpea,Pulse,10.0,23.7,6.0
 1,January,Bambara Groundnut,Pulse,10.0,23.7,6.0
-1,January,Field Peas,Pulse,8.94,23.7,6.0
+1,January,Field Peas,Pulse,7.69,23.7,6.0
 1,January,Tiger Nut,Tuber,10.0,23.7,6.0
 1,January,Sunflower,Oilseed,10.0,23.7,6.0
 1,January,Sesame,Oilseed,10.0,23.7,6.0
 1,January,Safflower,Oilseed,10.0,23.7,6.0
 1,January,LabLab,Pulse,10.0,23.7,6.0
-2,February,Pearl Millet,Cereal,9.94,24.8,7.1
-2,February,Grain Sorghum,Cereal,9.95,24.8,7.1
-2,February,Mennonite Sweet Sorghum,Dual-Purpose Cereal,9.95,24.8,7.1
+2,February,Pearl Millet,Cereal,10.0,24.8,7.1
+2,February,Grain Sorghum,Cereal,10.0,24.8,7.1
+2,February,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,24.8,7.1
 2,February,Maize,Cereal,10.0,24.8,7.1
 2,February,Cowpea,Pulse,10.0,24.8,7.1
 2,February,Bambara Groundnut,Pulse,10.0,24.8,7.1
-2,February,Field Peas,Pulse,8.22,24.8,7.1
+2,February,Field Peas,Pulse,6.97,24.8,7.1
 2,February,Tiger Nut,Tuber,10.0,24.8,7.1
 2,February,Sunflower,Oilseed,10.0,24.8,7.1
 2,February,Sesame,Oilseed,10.0,24.8,7.1
-2,February,Safflower,Oilseed,10.0,24.8,7.1
-2,February,LabLab,Pulse,10.0,24.8,7.1
-3,March,Pearl Millet,Cereal,8.58,23.0,0.4
-3,March,Grain Sorghum,Cereal,8.35,23.0,0.4
-3,March,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.35,23.0,0.4
+2,February,Safflower,Oilseed,9.29,24.8,7.1
+2,February,LabLab,Pulse,9.15,24.8,7.1
+3,March,Pearl Millet,Cereal,9.29,23.0,0.4
+3,March,Grain Sorghum,Cereal,8.95,23.0,0.4
+3,March,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.95,23.0,0.4
 3,March,Maize,Cereal,5.8,23.0,0.4
 3,March,Cowpea,Pulse,7.9,23.0,0.4
 3,March,Bambara Groundnut,Pulse,8.6,23.0,0.4
-3,March,Field Peas,Pulse,5.44,23.0,0.4
+3,March,Field Peas,Pulse,4.72,23.0,0.4
 3,March,Tiger Nut,Tuber,7.2,23.0,0.4
 3,March,Sunflower,Oilseed,7.2,23.0,0.4
 3,March,Sesame,Oilseed,7.9,23.0,0.4
 3,March,Safflower,Oilseed,8.6,23.0,0.4
-3,March,LabLab,Pulse,6.5,23.0,0.4
-4,April,Pearl Millet,Cereal,8.14,21.8,0.5
-4,April,Grain Sorghum,Cereal,7.98,21.8,0.5
-4,April,Mennonite Sweet Sorghum,Dual-Purpose Cereal,7.98,21.8,0.5
+3,March,LabLab,Pulse,4.75,23.0,0.4
+4,April,Pearl Millet,Cereal,8.77,21.8,0.5
+4,April,Grain Sorghum,Cereal,8.86,21.8,0.5
+4,April,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.86,21.8,0.5
 4,April,Maize,Cereal,5.8,21.8,0.5
-4,April,Cowpea,Pulse,7.76,21.8,0.5
-4,April,Bambara Groundnut,Pulse,8.45,21.8,0.5
-4,April,Field Peas,Pulse,5.8,21.8,0.5
+4,April,Cowpea,Pulse,7.9,21.8,0.5
+4,April,Bambara Groundnut,Pulse,8.6,21.8,0.5
+4,April,Field Peas,Pulse,5.16,21.8,0.5
 4,April,Tiger Nut,Tuber,7.07,21.8,0.5
 4,April,Sunflower,Oilseed,7.2,21.8,0.5
 4,April,Sesame,Oilseed,7.76,21.8,0.5
 4,April,Safflower,Oilseed,8.6,21.8,0.5
-4,April,LabLab,Pulse,6.5,21.8,0.5
-5,May,Pearl Millet,Cereal,6.36,16.8,0.1
-5,May,Grain Sorghum,Cereal,6.5,16.8,0.1
-5,May,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.5,16.8,0.1
+4,April,LabLab,Pulse,4.75,21.8,0.5
+5,May,Pearl Millet,Cereal,6.67,16.8,0.1
+5,May,Grain Sorghum,Cereal,7.01,16.8,0.1
+5,May,Mennonite Sweet Sorghum,Dual-Purpose Cereal,7.01,16.8,0.1
 5,May,Maize,Cereal,5.36,16.8,0.1
-5,May,Cowpea,Pulse,4.96,16.8,0.1
-5,May,Bambara Groundnut,Pulse,5.4,16.8,0.1
+5,May,Cowpea,Pulse,5.13,16.8,0.1
+5,May,Bambara Groundnut,Pulse,5.84,16.8,0.1
 5,May,Field Peas,Pulse,5.8,16.8,0.1
 5,May,Tiger Nut,Tuber,4.52,16.8,0.1
 5,May,Sunflower,Oilseed,6.76,16.8,0.1
 5,May,Sesame,Oilseed,4.96,16.8,0.1
 5,May,Safflower,Oilseed,8.6,16.8,0.1
-5,May,LabLab,Pulse,6.01,16.8,0.1
-6,June,Pearl Millet,Cereal,5.79,15.2,0.0
-6,June,Grain Sorghum,Cereal,6.03,15.2,0.0
-6,June,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.03,15.2,0.0
+5,May,LabLab,Pulse,4.39,16.8,0.1
+6,June,Pearl Millet,Cereal,6.0,15.2,0.0
+6,June,Grain Sorghum,Cereal,6.41,15.2,0.0
+6,June,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.41,15.2,0.0
 6,June,Maize,Cereal,4.78,15.2,0.0
-6,June,Cowpea,Pulse,4.06,15.2,0.0
-6,June,Bambara Groundnut,Pulse,4.42,15.2,0.0
+6,June,Cowpea,Pulse,4.08,15.2,0.0
+6,June,Bambara Groundnut,Pulse,4.47,15.2,0.0
 6,June,Field Peas,Pulse,5.8,15.2,0.0
 6,June,Tiger Nut,Tuber,3.7,15.2,0.0
 6,June,Sunflower,Oilseed,6.19,15.2,0.0
 6,June,Sesame,Oilseed,4.06,15.2,0.0
 6,June,Safflower,Oilseed,8.6,15.2,0.0
-6,June,LabLab,Pulse,5.36,15.2,0.0
-7,July,Pearl Millet,Cereal,5.88,15.4,0.1
-7,July,Grain Sorghum,Cereal,6.1,15.4,0.1
-7,July,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.1,15.4,0.1
+6,June,LabLab,Pulse,3.92,15.2,0.0
+7,July,Pearl Millet,Cereal,6.11,15.4,0.1
+7,July,Grain Sorghum,Cereal,6.51,15.4,0.1
+7,July,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.51,15.4,0.1
 7,July,Maize,Cereal,4.88,15.4,0.1
-7,July,Cowpea,Pulse,4.2,15.4,0.1
-7,July,Bambara Groundnut,Pulse,4.58,15.4,0.1
+7,July,Cowpea,Pulse,4.25,15.4,0.1
+7,July,Bambara Groundnut,Pulse,4.69,15.4,0.1
 7,July,Field Peas,Pulse,5.8,15.4,0.1
 7,July,Tiger Nut,Tuber,3.83,15.4,0.1
 7,July,Sunflower,Oilseed,6.28,15.4,0.1
 7,July,Sesame,Oilseed,4.2,15.4,0.1
 7,July,Safflower,Oilseed,8.6,15.4,0.1
-7,July,LabLab,Pulse,5.46,15.4,0.1
-8,August,Pearl Millet,Cereal,7.14,19.0,0.0
-8,August,Grain Sorghum,Cereal,7.15,19.0,0.0
-8,August,Mennonite Sweet Sorghum,Dual-Purpose Cereal,7.15,19.0,0.0
+7,July,LabLab,Pulse,3.99,15.4,0.1
+8,August,Pearl Millet,Cereal,7.6,19.0,0.0
+8,August,Grain Sorghum,Cereal,7.82,19.0,0.0
+8,August,Mennonite Sweet Sorghum,Dual-Purpose Cereal,7.82,19.0,0.0
 8,August,Maize,Cereal,5.8,19.0,0.0
-8,August,Cowpea,Pulse,6.19,19.0,0.0
-8,August,Bambara Groundnut,Pulse,6.74,19.0,0.0
+8,August,Cowpea,Pulse,6.57,19.0,0.0
+8,August,Bambara Groundnut,Pulse,7.72,19.0,0.0
 8,August,Field Peas,Pulse,5.8,19.0,0.0
 8,August,Tiger Nut,Tuber,5.64,19.0,0.0
 8,August,Sunflower,Oilseed,7.2,19.0,0.0
 8,August,Sesame,Oilseed,6.19,19.0,0.0
 8,August,Safflower,Oilseed,8.6,19.0,0.0
-8,August,LabLab,Pulse,6.5,19.0,0.0
-9,September,Pearl Millet,Cereal,8.84,23.7,0.1
-9,September,Grain Sorghum,Cereal,8.57,23.7,0.1
-9,September,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.57,23.7,0.1
+8,August,LabLab,Pulse,4.75,19.0,0.0
+9,September,Pearl Millet,Cereal,9.3,23.7,0.1
+9,September,Grain Sorghum,Cereal,8.95,23.7,0.1
+9,September,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.95,23.7,0.1
 9,September,Maize,Cereal,5.8,23.7,0.1
 9,September,Cowpea,Pulse,7.9,23.7,0.1
 9,September,Bambara Groundnut,Pulse,8.6,23.7,0.1
-9,September,Field Peas,Pulse,5.18,23.7,0.1
+9,September,Field Peas,Pulse,4.45,23.7,0.1
 9,September,Tiger Nut,Tuber,7.2,23.7,0.1
 9,September,Sunflower,Oilseed,7.2,23.7,0.1
 9,September,Sesame,Oilseed,7.9,23.7,0.1
 9,September,Safflower,Oilseed,8.6,23.7,0.1
-9,September,LabLab,Pulse,6.5,23.7,0.1
-10,October,Pearl Millet,Cereal,8.94,24.0,0.2
-10,October,Grain Sorghum,Cereal,8.65,24.0,0.2
-10,October,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.65,24.0,0.2
+9,September,LabLab,Pulse,4.75,23.7,0.1
+10,October,Pearl Millet,Cereal,9.3,24.0,0.2
+10,October,Grain Sorghum,Cereal,8.95,24.0,0.2
+10,October,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.95,24.0,0.2
 10,October,Maize,Cereal,5.8,24.0,0.2
 10,October,Cowpea,Pulse,7.9,24.0,0.2
 10,October,Bambara Groundnut,Pulse,8.6,24.0,0.2
-10,October,Field Peas,Pulse,5.08,24.0,0.2
+10,October,Field Peas,Pulse,4.35,24.0,0.2
 10,October,Tiger Nut,Tuber,7.2,24.0,0.2
 10,October,Sunflower,Oilseed,7.2,24.0,0.2
 10,October,Sesame,Oilseed,7.9,24.0,0.2
 10,October,Safflower,Oilseed,8.6,24.0,0.2
-10,October,LabLab,Pulse,6.5,24.0,0.2
-11,November,Pearl Millet,Cereal,8.92,22.2,3.9
-11,November,Grain Sorghum,Cereal,9.06,22.2,3.9
-11,November,Mennonite Sweet Sorghum,Dual-Purpose Cereal,9.06,22.2,3.9
+10,October,LabLab,Pulse,4.75,24.0,0.2
+11,November,Pearl Millet,Cereal,9.63,22.2,3.9
+11,November,Grain Sorghum,Cereal,10.0,22.2,3.9
+11,November,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,22.2,3.9
 11,November,Maize,Cereal,10.0,22.2,3.9
 11,November,Cowpea,Pulse,10.0,22.2,3.9
 11,November,Bambara Groundnut,Pulse,10.0,22.2,3.9
-11,November,Field Peas,Pulse,9.89,22.2,3.9
+11,November,Field Peas,Pulse,8.64,22.2,3.9
 11,November,Tiger Nut,Tuber,10.0,22.2,3.9
 11,November,Sunflower,Oilseed,10.0,22.2,3.9
 11,November,Sesame,Oilseed,10.0,22.2,3.9
 11,November,Safflower,Oilseed,10.0,22.2,3.9
 11,November,LabLab,Pulse,10.0,22.2,3.9
-12,December,Pearl Millet,Cereal,9.35,23.3,4.9
-12,December,Grain Sorghum,Cereal,9.44,23.3,4.9
-12,December,Mennonite Sweet Sorghum,Dual-Purpose Cereal,9.44,23.3,4.9
+12,December,Pearl Millet,Cereal,10.0,23.3,4.9
+12,December,Grain Sorghum,Cereal,10.0,23.3,4.9
+12,December,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,23.3,4.9
 12,December,Maize,Cereal,10.0,23.3,4.9
 12,December,Cowpea,Pulse,10.0,23.3,4.9
 12,December,Bambara Groundnut,Pulse,10.0,23.3,4.9
-12,December,Field Peas,Pulse,9.18,23.3,4.9
+12,December,Field Peas,Pulse,7.93,23.3,4.9
 12,December,Tiger Nut,Tuber,10.0,23.3,4.9
 12,December,Sunflower,Oilseed,10.0,23.3,4.9
 12,December,Sesame,Oilseed,10.0,23.3,4.9

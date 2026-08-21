@@ -1,0 +1,11 @@
+cycle,rank,crop,crop_category,avg_score
+Cycle 1: Summer (Nov-Feb),1,Bambara Groundnut,Pulse,10.0
+Cycle 1: Summer (Nov-Feb),2,Cowpea,Pulse,10.0
+Cycle 1: Summer (Nov-Feb),3,Grain Sorghum,Cereal,10.0
+Cycle 2: Autumn (Mar-May),1,Safflower,Oilseed,8.6
+Cycle 2: Autumn (Mar-May),2,Grain Sorghum,Cereal,8.27
+Cycle 2: Autumn (Mar-May),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.27
+Cycle 3: Winter (Jun-Aug),1,Safflower,Oilseed,8.6
+Cycle 4: Spring (Sep-Oct),1,Pearl Millet,Cereal,9.3
+Cycle 4: Spring (Sep-Oct),2,Grain Sorghum,Cereal,8.95
+Cycle 4: Spring (Sep-Oct),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.95

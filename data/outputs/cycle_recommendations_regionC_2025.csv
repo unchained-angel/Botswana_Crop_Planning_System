@@ -1,0 +1,8 @@
+cycle,rank,crop,crop_category,avg_score
+Cycle 1: Summer (Nov-Feb),1,Cowpea,Pulse,10.0
+Cycle 1: Summer (Nov-Feb),2,Tiger Nut,Tuber,10.0
+Cycle 1: Summer (Nov-Feb),3,Sunflower,Oilseed,9.99
+Cycle 2: Autumn (Mar-May),1,Cowpea,Pulse,7.66
+Cycle 2: Autumn (Mar-May),2,Sunflower,Oilseed,7.2
+Cycle 4: Spring (Sep-Oct),1,Cowpea,Pulse,7.9
+Cycle 4: Spring (Sep-Oct),2,Tiger Nut,Tuber,7.2

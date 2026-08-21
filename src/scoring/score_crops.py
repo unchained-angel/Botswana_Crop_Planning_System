@@ -3,6 +3,23 @@ import os
 import duckdb
 import pandas as pd
 
+# Botswana agricultural cycles
+CYCLES = {
+    "Cycle 1: Summer (Nov-Feb)": [11, 12, 1, 2],
+    "Cycle 2: Autumn (Mar-May)": [3, 4, 5],
+    "Cycle 3: Winter (Jun-Aug)": [6, 7, 8],
+    "Cycle 4: Spring (Sep-Oct)": [9, 10],
+}
+
+# Rotation rules based on crop category
+ROTATION_RULES = {
+    "Cereal": "Follow with Pulse to restore soil nitrogen",
+    "Dual-Purpose Cereal": "Follow with Pulse to restore soil nitrogen",
+    "Pulse": "Follow with Cereal to utilise fixed nitrogen",
+    "Oilseed": "Follow with Pulse for nitrogen fixation",
+    "Tuber": "Follow with Cereal to utilise residual nutrients",
+}
+
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -11,7 +28,7 @@ def parse_args():
     parser.add_argument(
         "--region", type=str, default="A",
         choices=["A", "B", "C"],
-        help="Region to analyze: A (Semi-Arid), B (Desert), C (Savanna)"
+        help="Region: A (Semi-Arid), B (Desert), C (Savanna)"
     )
     parser.add_argument(
         "--year", type=int, default=2025,
@@ -19,7 +36,7 @@ def parse_args():
     )
     parser.add_argument(
         "--threshold", type=float, default=7.0,
-        help="Minimum score for planting windows (default: 7.0)"
+        help="Minimum score for viable crops (default: 7.0)"
     )
     return parser.parse_args()
 
@@ -36,79 +53,162 @@ def climate_score(temp, min_t, opt_min, opt_max, max_t):
     return 0.0
 
 
-def find_planting_windows(results_df, threshold=7.0):
-    windows = []
-    for crop in results_df['crop'].unique():
-        crop_data = results_df[results_df['crop'] == crop].copy()
-        good_months = crop_data[crop_data['score'] >= threshold].sort_values('month_number')
-        if good_months.empty:
+def get_cycle_scores(monthly_results_df):
+    """Group monthly scores into cycles and rank crops per cycle."""
+    cycle_results = []
+
+    for cycle_name, months in CYCLES.items():
+        # Filter months belonging to this cycle
+        cycle_data = monthly_results_df[
+            monthly_results_df['month_number'].isin(months)
+        ]
+
+        if cycle_data.empty:
             continue
 
-        month_numbers = good_months['month_number'].tolist()
-        month_names = good_months['month'].tolist()
-        scores = good_months['score'].tolist()
+        # Average score per crop across the cycle's months
+        crop_averages = cycle_data.groupby(
+            ['crop', 'crop_category']
+        )['score'].mean().reset_index()
 
-        start_idx = 0
-        for i in range(1, len(month_numbers) + 1):
-            if i == len(month_numbers) or month_numbers[i] != month_numbers[i - 1] + 1:
-                window_months = month_names[start_idx:i]
-                window_scores = scores[start_idx:i]
-                avg_score = sum(window_scores) / len(window_scores)
-                windows.append({
-                    'crop': crop,
-                    'start_month': window_months[0],
-                    'end_month': window_months[-1],
-                    'avg_score': round(avg_score, 2),
-                    'duration_months': len(window_months)
-                })
-                start_idx = i
-    return pd.DataFrame(windows)
+        crop_averages = crop_averages.sort_values('score', ascending=False)
+
+        # Take top 3 crops
+        top_crops = crop_averages.head(3)
+
+        for rank, (_, row) in enumerate(top_crops.iterrows(), 1):
+            cycle_results.append({
+                'cycle': cycle_name,
+                'rank': rank,
+                'crop': row['crop'],
+                'crop_category': row['crop_category'],
+                'avg_score': round(row['score'], 2)
+            })
+
+    return pd.DataFrame(cycle_results)
+
+
+def get_rotation_note(category):
+    return ROTATION_RULES.get(category, "Consider fallow period")
+
+
+def get_paddock_plan(cycle_results_df):
+    """Generate a 3-year paddock rotation from top crops."""
+    # Get unique top crops across all cycles, ordered by average score
+    top_crops = cycle_results_df[
+        cycle_results_df['rank'] == 1
+    ].drop_duplicates(subset='crop').head(3)
+
+    if len(top_crops) < 3:
+        # Fill with rank 2 crops if we don't have 3 unique top crops
+        extra = cycle_results_df[
+            cycle_results_df['rank'] == 2
+        ].drop_duplicates(subset='crop')
+        for _, row in extra.iterrows():
+            if len(top_crops) >= 3:
+                break
+            if row['crop'] not in top_crops['crop'].values:
+                top_crops = pd.concat([top_crops, pd.DataFrame([row])])
+
+    crop_list = top_crops['crop'].tolist()[:3]
+
+    if len(crop_list) < 3:
+        return None
+
+    paddocks = []
+    for i in range(3):
+        # Rotate: each paddock starts at a different crop
+        rotated = crop_list[i:] + crop_list[:i]
+        paddocks.append({
+            'paddock': f'Paddock {i + 1}',
+            'year_1': rotated[0],
+            'year_2': rotated[1],
+            'year_3': rotated[2]
+        })
+
+    return pd.DataFrame(paddocks)
 
 
 def print_report_header(region_info, year, threshold, crop_count):
-    width = 60
+    width = 62
     print("\n" + "═" * width)
-    print(f"  CROP SUITABILITY REPORT")
-    print(f"  Region {region_info['region_id']}: {region_info['region_name']}")
+    print(f"  CROP SUITABILITY REPORT — REGION {region_info['region_id']}")
+    print(f"  {region_info['region_name']} ({region_info['koppen_code']})")
     print("═" * width)
-    print(f"  Köppen Zone: {region_info['koppen_code']}")
     print(f"  Districts: {region_info['districts']}")
-    print(f"  Year: {year} | Threshold: {threshold}")
-    print(f"  Crops Evaluated: {crop_count}")
-    print("═" * width + "\n")
+    print(f"  Year: {year} | Threshold: {threshold} | Crops: {crop_count}")
+    print("═" * width)
 
 
-def print_planting_windows(windows_df):
-    if windows_df.empty:
-        print("  No suitable planting windows found.\n")
+def print_cycle_report(cycle_results_df, threshold):
+    for cycle_name in CYCLES.keys():
+        cycle_data = cycle_results_df[
+            cycle_results_df['cycle'] == cycle_name
+        ]
+
+        print(f"\n  🌱 {cycle_name.upper()}")
+        print(f"  {'─' * 56}")
+
+        if cycle_data.empty:
+            print(f"  No crops above threshold ({threshold}) in this cycle.")
+            print(f"  Recommendation: Fallow or cover crop")
+            continue
+
+        for _, row in cycle_data.iterrows():
+            rank_label = "Best" if row['rank'] == 1 else f"Alt {row['rank'] - 1}"
+            print(
+                f"  {rank_label:<6} {row['crop']:<25} "
+                f"({row['crop_category']:<20}) "
+                f"Score: {row['avg_score']:.1f}"
+            )
+
+        # Rotation note based on the top crop
+        top_crop = cycle_data.iloc[0]
+        rotation_note = get_rotation_note(top_crop['crop_category'])
+        print(f"  🔄 Rotation: {rotation_note}")
+
+
+def print_paddock_plan(paddock_df):
+    if paddock_df is None:
+        print("\n  Not enough crop diversity for a paddock rotation plan.")
         return
 
-    print("  📅 PLANTING WINDOWS")
-    print(f"  {'Crop':<25} {'Window':<25} {'Months':<8} {'Score':<6}")
-    print(f"  {'─'*25} {'─'*25} {'─'*8} {'─'*6}")
+    print(f"\n  🔄 SUGGESTED 3-YEAR PADDOCK ROTATION")
+    print(f"  {'─' * 56}")
+    print(f"  {'Paddock':<12} {'Year 1':<20} {'Year 2':<20} {'Year 3':<20}")
+    print(f"  {'─'*12} {'─'*20} {'─'*20} {'─'*20}")
 
-    for _, row in windows_df.iterrows():
-        if row['start_month'] == row['end_month']:
-            window = row['start_month']
-        else:
-            window = f"{row['start_month']} – {row['end_month']}"
-        print(f"  {row['crop']:<25} {window:<25} {row['duration_months']:<8} {row['avg_score']:<6.2f}")
+    for _, row in paddock_df.iterrows():
+        print(
+            f"  {row['paddock']:<12} "
+            f"{row['year_1']:<20} "
+            f"{row['year_2']:<20} "
+            f"{row['year_3']:<20}"
+        )
     print()
 
 
-def export_csv(windows_df, results_df, region_id, year):
+def export_csv(cycle_results_df, monthly_results_df, paddock_df, region_id, year):
     output_dir = "data/outputs"
     os.makedirs(output_dir, exist_ok=True)
 
-    windows_path = f"{output_dir}/planting_windows_region{region_id}_{year}.csv"
-    windows_df.to_csv(windows_path, index=False)
+    # Export cycle recommendations
+    cycle_path = f"{output_dir}/cycle_recommendations_region{region_id}_{year}.csv"
+    cycle_results_df.to_csv(cycle_path, index=False)
 
+    # Export monthly scores
     monthly_path = f"{output_dir}/monthly_scores_region{region_id}_{year}.csv"
-    results_df.to_csv(monthly_path, index=False)
+    monthly_results_df.to_csv(monthly_path, index=False)
+
+    # Export paddock plan
+    paddock_path = f"{output_dir}/paddock_rotation_region{region_id}_{year}.csv"
+    if paddock_df is not None:
+        paddock_df.to_csv(paddock_path, index=False)
 
     print(f"  💾 Reports exported to:")
-    print(f"     → {windows_path}")
-    print(f"     → {monthly_path}\n")
+    print(f"     → {cycle_path}")
+    print(f"     → {monthly_path}")
+    print(f"     → {paddock_path}\n")
 
 
 def main():
@@ -132,14 +232,12 @@ def main():
     # 2. Load weather data
     weather_df = con.sql("SELECT * FROM weather").fetchdf()
     if weather_df.empty:
-        print("  ❌ No weather data found. Run the weather fetcher first.")
+        print("  ❌ No weather data. Run: python -m src.ingest.weather")
         con.close()
         return
 
     # 3. Load crops filtered by region
     all_crops_df = con.sql("SELECT * FROM crop_rules").fetchdf()
-
-    # Filter: only crops suitable for this region
     region_crops_df = all_crops_df[
         all_crops_df['suitable_regions'].apply(
             lambda x: args.region in x.split('|')
@@ -194,31 +292,29 @@ def main():
                 "avg_rain": round(month_rain, 1)
             })
 
-    # 7. Save to database
-    results_df = pd.DataFrame(all_results)
+    monthly_results_df = pd.DataFrame(all_results)
+
+    # 7. Save monthly results to database
     con.execute("DROP TABLE IF EXISTS monthly_recommendations")
-    con.execute("CREATE TABLE monthly_recommendations AS SELECT * FROM results_df")
+    con.execute("CREATE TABLE monthly_recommendations AS SELECT * FROM monthly_results_df")
 
-    # 8. Find planting windows
-    windows_df = find_planting_windows(results_df, threshold=args.threshold)
-    if not windows_df.empty:
-        windows_df = windows_df.sort_values('avg_score', ascending=False)
+    # 8. Group into cycles and rank
+    cycle_results_df = get_cycle_scores(monthly_results_df)
 
-    # 9. Display report
-    print_planting_windows(windows_df)
+    # Filter by threshold
+    cycle_results_df = cycle_results_df[
+        cycle_results_df['avg_score'] >= args.threshold
+    ]
 
-    # 10. Top recommendation
-    if not windows_df.empty:
-        top = windows_df.iloc[0]
-        if top['start_month'] == top['end_month']:
-            window_str = top['start_month']
-        else:
-            window_str = f"{top['start_month']} – {top['end_month']}"
-        print(f"  🏆 TOP RECOMMENDATION FOR REGION {args.region}")
-        print(f"     {top['crop']}: Plant {window_str} (Score: {top['avg_score']})\n")
+    # 9. Generate paddock rotation plan
+    paddock_df = get_paddock_plan(cycle_results_df)
 
-    # 11. Export CSV
-    export_csv(windows_df, results_df, args.region, args.year)
+    # 10. Display reports
+    print_cycle_report(cycle_results_df, args.threshold)
+    print_paddock_plan(paddock_df)
+
+    # 11. Export CSV files
+    export_csv(cycle_results_df, monthly_results_df, paddock_df, args.region, args.year)
 
     con.close()
 
