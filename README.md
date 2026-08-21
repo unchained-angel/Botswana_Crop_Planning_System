@@ -1,77 +1,56 @@
+# ITNA v2.0 — Regional Crop Suitability & Rotation Planning
 
-# ITNA — Crop Suitability Analysis for Botswana
+ITNA is a data-driven agricultural planning tool that analyses historical 
+weather data to recommend the best crops, planting cycles, and paddock 
+rotations across Botswana's three distinct climate zones.
 
-ITNA is a data-driven agricultural planning tool that analyses historical
-weather data to recommend the best crops and planting windows for locations
-across Botswana.
+## The Three Regions
+
+- **Region A (Hot Semi-Arid / BSh):** The eastern arable heartland (Serowe, Gaborone, Francistown). Supports 12 crops including Sorghum, Millet, and Bambara Groundnut.
+- **Region B (Hot Desert / BWh):** The Kalahari southwest (Tsabong, Hukuntsi). Extreme conditions support only 5 ultra-hardy crops.
+- **Region C (Tropical Savanna / Aw):** The wetter north (Maun, Kasane). Supports 8 crops including Maize, Tiger Nuts, and Sunflower.
 
 ## Features
 
-- Dynamic Weather Fetching — Pulls 365 days of historical temperature and
-  rainfall data from the Open-Meteo API for any supported location.
-- Sliding-Scale Temperature Scoring — Crops are scored 0-10 based on how
-  close daily temperatures are to their optimal range, with gradual falloff
-  instead of hard cutoffs.
-- Drought-Aware Scoring — Each crop has a drought tolerance rating (0-1).
-  Dry months penalise water-sensitive crops more than drought-tolerant ones.
-- Monthly Aggregation — Daily data is resampled into monthly averages for
-  seasonal analysis.
-- Planting Window Detection — Identifies consecutive month ranges where a
-  crop scores above a configurable threshold.
-- CSV Export — Automatically saves planting windows and monthly scores to
-  data/outputs/.
-- CLI Interface — Fully configurable from the command line.
-
-## Supported Locations
-
-| Location      | Coordinates         |
-|---------------|---------------------|
-| Serowe        | -22.38, 27.58       |
-| Gaborone      | -24.65, 25.91       |
-| Francistown   | -21.17, 27.51       |
-| Maun          | -19.99, 23.42       |
-
-## Installation
-
-### Prerequisites
-- Python 3.10+
-- pip
-
-### Setup
-
-1. Clone the repository and cd into ITNA
-2. Create virtual environment: python -m venv .venv
-3. Activate it: source .venv/bin/activate
-4. Install dependencies: pip install -r requirements.txt
-5. Initialise the database: python -m src.storage.init_db
+- **Region-Based Analysis:** Automatically fetches weather and filters crops based on the selected climate zone.
+- **14-Crop Database:** Sourced from FAO Ecocrop and ICRISAT, covering Cereals, Pulses, Oilseeds, and Tubers.
+- **4 Agricultural Cycles:** Groups recommendations into Summer (Nov-Feb), Autumn (Mar-May), Winter (Jun-Aug), and Spring (Sep-Oct).
+- **Paddock Rotation Planning:** Generates a 3-year rotation plan to maintain soil health and prevent nutrient depletion.
+- **Drought-Aware Scoring:** Applies dynamic penalties based on each crop's specific drought tolerance rating.
 
 ## Usage
 
-### 1. Fetch Weather Data
+### 1. Fetch Weather for a Region
+Fetches 365 days of historical data from Open-Meteo for the region's representative coordinates.
 
-Fetch Serowe data for 2025 (default):
-    python -m src.ingest.weather
+    python -m src.ingest.weather --region A --year 2025
 
-Fetch a specific location and year:
-    python -m src.ingest.weather --location maun --year 2025
+### 2. Generate Crop & Rotation Report
+Scores all viable crops and outputs the best options for each cycle, plus a paddock rotation plan.
 
-### 2. Run Crop Scoring
+    python -m src.scoring.score_crops --region A
+    python -m src.scoring.score_crops --region B
+    python -m src.scoring.score_crops --region C
 
-Basic run (defaults: serowe, 2025, threshold 7.0):
-    python -m src.scoring.score_crops
+## Adding Custom Crops
 
-Custom location and stricter threshold:
-    python -m src.scoring.score_crops --location gaborone --threshold 8.5
+Edit `data/crop_rules.csv`. The columns are:
+`crop_name,crop_category,min_temp,optimal_min,optimal_max,max_temp,drought_tolerance,suitable_regions,source`
 
-See all available options:
-    python -m src.scoring.score_crops --help
+Then reload the database:
 
-### 3. View Results
+    python -m src.storage.seed_crops
 
-Reports are printed to the terminal and saved as CSV files in:
-    data/outputs/planting_windows_<location>_<year>.csv
-    data/outputs/monthly_scores_<location>_<year>.csv
+## Project Structure
 
-## Adding New Crops
-
-First, view existing crops to see the current schema
+    ITNA/
+    ├── data/
+    │   ├── regions.csv          # Climate zones and district mappings
+    │   ├── crop_rules.csv       # 14 crops with agronomic parameters
+    │   ├── crop_data.duckdb     # Compiled database
+    │   └── outputs/             # CSV reports for cycles and rotations
+    ├── src/
+    │   ├── ingest/weather.py    # Region-based weather fetcher
+    │   ├── scoring/score_crops.py # Cycle scoring and rotation logic
+    │   └── storage/seed_crops.py  # Database seeder
+    └── README.md
