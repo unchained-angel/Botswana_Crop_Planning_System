@@ -1,0 +1,16 @@
+crop,start_month,end_month,avg_score,duration_months
+Maize,January,February,10.0,2
+Maize,November,December,10.0,2
+Dry Beans,January,February,10.0,2
+Dry Beans,November,December,10.0,2
+LabLab,January,February,10.0,2
+LabLab,November,December,10.0,2
+Field Peas,November,December,9.54,2
+Cowpea,September,December,8.95,4
+Cowpea,January,April,8.91,4
+Tiger Nut,September,December,8.6,4
+Sunflower,January,April,8.6,4
+Field Peas,January,February,8.58,2
+Tiger Nut,January,April,8.57,4
+Sunflower,August,December,8.32,5
+Faba Feed,November,November,7.82,1

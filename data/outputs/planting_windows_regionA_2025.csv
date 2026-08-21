@@ -1,0 +1,24 @@
+crop,start_month,end_month,avg_score,duration_months
+LabLab,November,December,10.0,2
+Maize,January,February,10.0,2
+LabLab,January,February,10.0,2
+Maize,November,December,10.0,2
+Field Peas,November,December,9.54,2
+Bambara Groundnut,September,December,9.3,4
+Bambara Groundnut,January,April,9.26,4
+Safflower,January,December,9.07,12
+Pearl Millet,January,April,9.04,4
+Grain Sorghum,January,April,8.96,4
+Mennonite Sweet Sorghum,January,April,8.96,4
+Sesame,September,December,8.95,4
+Cowpea,September,December,8.95,4
+Cowpea,January,April,8.91,4
+Sesame,January,April,8.91,4
+Pearl Millet,August,December,8.64,5
+Tiger Nut,September,December,8.6,4
+Sunflower,January,April,8.6,4
+Field Peas,January,February,8.58,2
+Mennonite Sweet Sorghum,August,December,8.57,5
+Grain Sorghum,August,December,8.57,5
+Tiger Nut,January,April,8.57,4
+Sunflower,August,December,8.32,5
