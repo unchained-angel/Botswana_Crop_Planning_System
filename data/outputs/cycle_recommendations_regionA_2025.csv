@@ -2,12 +2,12 @@ cycle,rank,crop,crop_category,avg_score,weather_score,soil_score
 Cycle 1: Summer (Nov-Feb),1,Bambara Groundnut,Pulse,10.0,10.0,10.0
 Cycle 1: Summer (Nov-Feb),2,Cowpea,Pulse,10.0,10.0,10.0
 Cycle 1: Summer (Nov-Feb),3,Grain Sorghum,Cereal,10.0,10.0,10.0
-Cycle 2: Autumn (Mar-May),1,Safflower,Oilseed,8.92,8.6,9.68
-Cycle 2: Autumn (Mar-May),2,Grain Sorghum,Cereal,8.79,8.27,10.0
-Cycle 2: Autumn (Mar-May),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.79,8.27,10.0
+Cycle 2: Autumn (Mar-May),1,Pearl Millet,Cereal,9.2,8.86,10.0
+Cycle 2: Autumn (Mar-May),2,Grain Sorghum,Cereal,9.08,8.69,10.0
+Cycle 2: Autumn (Mar-May),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,9.08,8.69,10.0
 Cycle 3: Winter (Jun-Aug),1,Safflower,Oilseed,8.92,8.6,9.68
-Cycle 3: Winter (Jun-Aug),2,Grain Sorghum,Cereal,7.84,6.91,10.0
-Cycle 3: Winter (Jun-Aug),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,7.84,6.91,10.0
+Cycle 3: Winter (Jun-Aug),2,Grain Sorghum,Cereal,8.25,7.51,10.0
+Cycle 3: Winter (Jun-Aug),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.25,7.51,10.0
 Cycle 4: Spring (Sep-Oct),1,Pearl Millet,Cereal,9.51,9.3,10.0
 Cycle 4: Spring (Sep-Oct),2,Grain Sorghum,Cereal,9.26,8.95,10.0
 Cycle 4: Spring (Sep-Oct),3,Mennonite Sweet Sorghum,Dual-Purpose Cereal,9.26,8.95,10.0
