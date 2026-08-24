@@ -1,4 +1,4 @@
 paddock,year_1,year_2,year_3
-Paddock 1,Cowpea,Tiger Nut,Sunflower
-Paddock 2,Tiger Nut,Sunflower,Cowpea
-Paddock 3,Sunflower,Cowpea,Tiger Nut
+Paddock 1,Tiger Nut,Cowpea,Sunflower
+Paddock 2,Cowpea,Sunflower,Tiger Nut
+Paddock 3,Sunflower,Tiger Nut,Cowpea

@@ -1,97 +1,97 @@
 month_number,month,crop,crop_category,weather_score,soil_score,final_score,avg_temp,avg_rain
-1,January,Maize,Cereal,10.0,0.0,10.0,24.6,5.7
-1,January,Cowpea,Pulse,10.0,0.0,10.0,24.6,5.7
-1,January,Dry Beans,Pulse,9.54,0.0,9.54,24.6,5.7
-1,January,Field Peas,Pulse,7.15,0.0,7.15,24.6,5.7
-1,January,Tiger Nut,Tuber,10.0,0.0,10.0,24.6,5.7
-1,January,Sunflower,Oilseed,10.0,0.0,10.0,24.6,5.7
-1,January,LabLab,Pulse,9.45,0.0,9.45,24.6,5.7
-1,January,Faba Feed,Pulse,0.0,0.0,0.0,24.6,5.7
-2,February,Maize,Cereal,9.94,0.0,9.94,26.1,5.4
-2,February,Cowpea,Pulse,10.0,0.0,10.0,26.1,5.4
-2,February,Dry Beans,Pulse,8.28,0.0,8.28,26.1,5.4
-2,February,Field Peas,Pulse,6.21,0.0,6.21,26.1,5.4
-2,February,Tiger Nut,Tuber,10.0,0.0,10.0,26.1,5.4
-2,February,Sunflower,Oilseed,9.96,0.0,9.96,26.1,5.4
-2,February,LabLab,Pulse,7.93,0.0,7.93,26.1,5.4
-2,February,Faba Feed,Pulse,0.0,0.0,0.0,26.1,5.4
-3,March,Maize,Cereal,5.8,0.0,5.8,25.7,0.2
-3,March,Cowpea,Pulse,7.9,0.0,7.9,25.7,0.2
-3,March,Dry Beans,Pulse,4.37,0.0,4.37,25.7,0.2
-3,March,Field Peas,Pulse,3.72,0.0,3.72,25.7,0.2
-3,March,Tiger Nut,Tuber,7.2,0.0,7.2,25.7,0.2
-3,March,Sunflower,Oilseed,7.2,0.0,7.2,25.7,0.2
-3,March,LabLab,Pulse,3.93,0.0,3.93,25.7,0.2
-3,March,Faba Feed,Pulse,0.0,0.0,0.0,25.7,0.2
-4,April,Maize,Cereal,5.8,0.0,5.8,24.1,0.6
-4,April,Cowpea,Pulse,7.9,0.0,7.9,24.1,0.6
-4,April,Dry Beans,Pulse,5.04,0.0,5.04,24.1,0.6
-4,April,Field Peas,Pulse,4.3,0.0,4.3,24.1,0.6
-4,April,Tiger Nut,Tuber,7.2,0.0,7.2,24.1,0.6
-4,April,Sunflower,Oilseed,7.2,0.0,7.2,24.1,0.6
-4,April,LabLab,Pulse,4.69,0.0,4.69,24.1,0.6
-4,April,Faba Feed,Pulse,0.0,0.0,0.0,24.1,0.6
-5,May,Maize,Cereal,5.8,0.0,5.8,19.9,0.0
-5,May,Cowpea,Pulse,7.17,0.0,7.17,19.9,0.0
-5,May,Dry Beans,Pulse,5.1,0.0,5.1,19.9,0.0
-5,May,Field Peas,Pulse,5.8,0.0,5.8,19.9,0.0
-5,May,Tiger Nut,Tuber,6.11,0.0,6.11,19.9,0.0
-5,May,Sunflower,Oilseed,7.2,0.0,7.2,19.9,0.0
-5,May,LabLab,Pulse,4.75,0.0,4.75,19.9,0.0
-5,May,Faba Feed,Pulse,3.36,0.0,3.36,19.9,0.0
-6,June,Maize,Cereal,5.12,0.0,5.12,16.1,0.0
-6,June,Cowpea,Pulse,4.69,0.0,4.69,16.1,0.0
-6,June,Dry Beans,Pulse,5.1,0.0,5.1,16.1,0.0
-6,June,Field Peas,Pulse,5.8,0.0,5.8,16.1,0.0
-6,June,Tiger Nut,Tuber,4.18,0.0,4.18,16.1,0.0
-6,June,Sunflower,Oilseed,6.52,0.0,6.52,16.1,0.0
-6,June,LabLab,Pulse,4.19,0.0,4.19,16.1,0.0
-6,June,Faba Feed,Pulse,4.4,0.0,4.4,16.1,0.0
-7,July,Maize,Cereal,5.69,0.0,5.69,17.7,0.0
-7,July,Cowpea,Pulse,5.72,0.0,5.72,17.7,0.0
-7,July,Dry Beans,Pulse,5.1,0.0,5.1,17.7,0.0
-7,July,Field Peas,Pulse,5.8,0.0,5.8,17.7,0.0
-7,July,Tiger Nut,Tuber,4.99,0.0,4.99,17.7,0.0
-7,July,Sunflower,Oilseed,7.09,0.0,7.09,17.7,0.0
-7,July,LabLab,Pulse,4.66,0.0,4.66,17.7,0.0
-7,July,Faba Feed,Pulse,4.4,0.0,4.4,17.7,0.0
-8,August,Maize,Cereal,5.8,0.0,5.8,20.6,0.0
-8,August,Cowpea,Pulse,7.62,0.0,7.62,20.6,0.0
-8,August,Dry Beans,Pulse,5.1,0.0,5.1,20.6,0.0
-8,August,Field Peas,Pulse,5.59,0.0,5.59,20.6,0.0
-8,August,Tiger Nut,Tuber,6.47,0.0,6.47,20.6,0.0
-8,August,Sunflower,Oilseed,7.2,0.0,7.2,20.6,0.0
-8,August,LabLab,Pulse,4.75,0.0,4.75,20.6,0.0
-8,August,Faba Feed,Pulse,2.99,0.0,2.99,20.6,0.0
-9,September,Maize,Cereal,5.69,0.0,5.69,26.2,0.0
-9,September,Cowpea,Pulse,7.9,0.0,7.9,26.2,0.0
-9,September,Dry Beans,Pulse,4.15,0.0,4.15,26.2,0.0
-9,September,Field Peas,Pulse,3.54,0.0,3.54,26.2,0.0
-9,September,Tiger Nut,Tuber,7.2,0.0,7.2,26.2,0.0
-9,September,Sunflower,Oilseed,7.1,0.0,7.1,26.2,0.0
-9,September,LabLab,Pulse,3.69,0.0,3.69,26.2,0.0
-9,September,Faba Feed,Pulse,0.0,0.0,0.0,26.2,0.0
-10,October,Maize,Cereal,5.01,0.0,5.01,27.6,0.2
-10,October,Cowpea,Pulse,7.9,0.0,7.9,27.6,0.2
-10,October,Dry Beans,Pulse,3.56,0.0,3.56,27.6,0.2
-10,October,Field Peas,Pulse,3.04,0.0,3.04,27.6,0.2
-10,October,Tiger Nut,Tuber,7.2,0.0,7.2,27.6,0.2
-10,October,Sunflower,Oilseed,6.47,0.0,6.47,27.6,0.2
-10,October,LabLab,Pulse,3.03,0.0,3.03,27.6,0.2
-10,October,Faba Feed,Pulse,0.0,0.0,0.0,27.6,0.2
-11,November,Maize,Cereal,10.0,0.0,10.0,24.5,3.6
-11,November,Cowpea,Pulse,10.0,0.0,10.0,24.5,3.6
-11,November,Dry Beans,Pulse,9.57,0.0,9.57,24.5,3.6
-11,November,Field Peas,Pulse,7.18,0.0,7.18,24.5,3.6
-11,November,Tiger Nut,Tuber,10.0,0.0,10.0,24.5,3.6
-11,November,Sunflower,Oilseed,10.0,0.0,10.0,24.5,3.6
-11,November,LabLab,Pulse,9.49,0.0,9.49,24.5,3.6
-11,November,Faba Feed,Pulse,0.0,0.0,0.0,24.5,3.6
-12,December,Maize,Cereal,10.0,0.0,10.0,24.6,7.3
-12,December,Cowpea,Pulse,10.0,0.0,10.0,24.6,7.3
-12,December,Dry Beans,Pulse,9.48,0.0,9.48,24.6,7.3
-12,December,Field Peas,Pulse,7.11,0.0,7.11,24.6,7.3
-12,December,Tiger Nut,Tuber,10.0,0.0,10.0,24.6,7.3
-12,December,Sunflower,Oilseed,10.0,0.0,10.0,24.6,7.3
-12,December,LabLab,Pulse,9.37,0.0,9.37,24.6,7.3
-12,December,Faba Feed,Pulse,0.0,0.0,0.0,24.6,7.3
+1,January,Maize,Cereal,10.0,7.0,9.1,24.6,5.7
+1,January,Cowpea,Pulse,10.0,9.5,9.85,24.6,5.7
+1,January,Dry Beans,Pulse,9.54,5.0,8.18,24.6,5.7
+1,January,Field Peas,Pulse,7.15,5.0,6.51,24.6,5.7
+1,January,Tiger Nut,Tuber,10.0,10.0,10.0,24.6,5.7
+1,January,Sunflower,Oilseed,10.0,8.25,9.47,24.6,5.7
+1,January,LabLab,Pulse,9.45,5.75,8.34,24.6,5.7
+1,January,Faba Feed,Pulse,0.0,5.0,1.5,24.6,5.7
+2,February,Maize,Cereal,9.94,7.0,9.06,26.1,5.4
+2,February,Cowpea,Pulse,10.0,9.5,9.85,26.1,5.4
+2,February,Dry Beans,Pulse,8.28,5.0,7.29,26.1,5.4
+2,February,Field Peas,Pulse,6.21,5.0,5.85,26.1,5.4
+2,February,Tiger Nut,Tuber,10.0,10.0,10.0,26.1,5.4
+2,February,Sunflower,Oilseed,9.96,8.25,9.45,26.1,5.4
+2,February,LabLab,Pulse,7.93,5.75,7.28,26.1,5.4
+2,February,Faba Feed,Pulse,0.0,5.0,1.5,26.1,5.4
+3,March,Maize,Cereal,5.8,7.0,6.16,25.7,0.2
+3,March,Cowpea,Pulse,7.9,9.5,8.38,25.7,0.2
+3,March,Dry Beans,Pulse,4.37,5.0,4.56,25.7,0.2
+3,March,Field Peas,Pulse,3.72,5.0,4.11,25.7,0.2
+3,March,Tiger Nut,Tuber,7.2,10.0,8.04,25.7,0.2
+3,March,Sunflower,Oilseed,7.2,8.25,7.51,25.7,0.2
+3,March,LabLab,Pulse,3.93,5.75,4.48,25.7,0.2
+3,March,Faba Feed,Pulse,0.0,5.0,1.5,25.7,0.2
+4,April,Maize,Cereal,5.8,7.0,6.16,24.1,0.6
+4,April,Cowpea,Pulse,7.9,9.5,8.38,24.1,0.6
+4,April,Dry Beans,Pulse,5.04,5.0,5.03,24.1,0.6
+4,April,Field Peas,Pulse,4.3,5.0,4.51,24.1,0.6
+4,April,Tiger Nut,Tuber,7.2,10.0,8.04,24.1,0.6
+4,April,Sunflower,Oilseed,7.2,8.25,7.51,24.1,0.6
+4,April,LabLab,Pulse,4.69,5.75,5.01,24.1,0.6
+4,April,Faba Feed,Pulse,0.0,5.0,1.5,24.1,0.6
+5,May,Maize,Cereal,5.8,7.0,6.16,19.9,0.0
+5,May,Cowpea,Pulse,7.17,9.5,7.87,19.9,0.0
+5,May,Dry Beans,Pulse,5.1,5.0,5.07,19.9,0.0
+5,May,Field Peas,Pulse,5.8,5.0,5.56,19.9,0.0
+5,May,Tiger Nut,Tuber,6.11,10.0,7.28,19.9,0.0
+5,May,Sunflower,Oilseed,7.2,8.25,7.51,19.9,0.0
+5,May,LabLab,Pulse,4.75,5.75,5.05,19.9,0.0
+5,May,Faba Feed,Pulse,3.36,5.0,3.85,19.9,0.0
+6,June,Maize,Cereal,5.12,7.0,5.68,16.1,0.0
+6,June,Cowpea,Pulse,4.69,9.5,6.13,16.1,0.0
+6,June,Dry Beans,Pulse,5.1,5.0,5.07,16.1,0.0
+6,June,Field Peas,Pulse,5.8,5.0,5.56,16.1,0.0
+6,June,Tiger Nut,Tuber,4.18,10.0,5.92,16.1,0.0
+6,June,Sunflower,Oilseed,6.52,8.25,7.04,16.1,0.0
+6,June,LabLab,Pulse,4.19,5.75,4.66,16.1,0.0
+6,June,Faba Feed,Pulse,4.4,5.0,4.58,16.1,0.0
+7,July,Maize,Cereal,5.69,7.0,6.08,17.7,0.0
+7,July,Cowpea,Pulse,5.72,9.5,6.86,17.7,0.0
+7,July,Dry Beans,Pulse,5.1,5.0,5.07,17.7,0.0
+7,July,Field Peas,Pulse,5.8,5.0,5.56,17.7,0.0
+7,July,Tiger Nut,Tuber,4.99,10.0,6.49,17.7,0.0
+7,July,Sunflower,Oilseed,7.09,8.25,7.44,17.7,0.0
+7,July,LabLab,Pulse,4.66,5.75,4.99,17.7,0.0
+7,July,Faba Feed,Pulse,4.4,5.0,4.58,17.7,0.0
+8,August,Maize,Cereal,5.8,7.0,6.16,20.6,0.0
+8,August,Cowpea,Pulse,7.62,9.5,8.18,20.6,0.0
+8,August,Dry Beans,Pulse,5.1,5.0,5.07,20.6,0.0
+8,August,Field Peas,Pulse,5.59,5.0,5.42,20.6,0.0
+8,August,Tiger Nut,Tuber,6.47,10.0,7.53,20.6,0.0
+8,August,Sunflower,Oilseed,7.2,8.25,7.51,20.6,0.0
+8,August,LabLab,Pulse,4.75,5.75,5.05,20.6,0.0
+8,August,Faba Feed,Pulse,2.99,5.0,3.59,20.6,0.0
+9,September,Maize,Cereal,5.69,7.0,6.08,26.2,0.0
+9,September,Cowpea,Pulse,7.9,9.5,8.38,26.2,0.0
+9,September,Dry Beans,Pulse,4.15,5.0,4.41,26.2,0.0
+9,September,Field Peas,Pulse,3.54,5.0,3.98,26.2,0.0
+9,September,Tiger Nut,Tuber,7.2,10.0,8.04,26.2,0.0
+9,September,Sunflower,Oilseed,7.1,8.25,7.44,26.2,0.0
+9,September,LabLab,Pulse,3.69,5.75,4.31,26.2,0.0
+9,September,Faba Feed,Pulse,0.0,5.0,1.5,26.2,0.0
+10,October,Maize,Cereal,5.01,7.0,5.61,27.6,0.2
+10,October,Cowpea,Pulse,7.9,9.5,8.38,27.6,0.2
+10,October,Dry Beans,Pulse,3.56,5.0,3.99,27.6,0.2
+10,October,Field Peas,Pulse,3.04,5.0,3.63,27.6,0.2
+10,October,Tiger Nut,Tuber,7.2,10.0,8.04,27.6,0.2
+10,October,Sunflower,Oilseed,6.47,8.25,7.0,27.6,0.2
+10,October,LabLab,Pulse,3.03,5.75,3.84,27.6,0.2
+10,October,Faba Feed,Pulse,0.0,5.0,1.5,27.6,0.2
+11,November,Maize,Cereal,10.0,7.0,9.1,24.5,3.6
+11,November,Cowpea,Pulse,10.0,9.5,9.85,24.5,3.6
+11,November,Dry Beans,Pulse,9.57,5.0,8.2,24.5,3.6
+11,November,Field Peas,Pulse,7.18,5.0,6.53,24.5,3.6
+11,November,Tiger Nut,Tuber,10.0,10.0,10.0,24.5,3.6
+11,November,Sunflower,Oilseed,10.0,8.25,9.47,24.5,3.6
+11,November,LabLab,Pulse,9.49,5.75,8.37,24.5,3.6
+11,November,Faba Feed,Pulse,0.0,5.0,1.5,24.5,3.6
+12,December,Maize,Cereal,10.0,7.0,9.1,24.6,7.3
+12,December,Cowpea,Pulse,10.0,9.5,9.85,24.6,7.3
+12,December,Dry Beans,Pulse,9.48,5.0,8.13,24.6,7.3
+12,December,Field Peas,Pulse,7.11,5.0,6.48,24.6,7.3
+12,December,Tiger Nut,Tuber,10.0,10.0,10.0,24.6,7.3
+12,December,Sunflower,Oilseed,10.0,8.25,9.47,24.6,7.3
+12,December,LabLab,Pulse,9.37,5.75,8.29,24.6,7.3
+12,December,Faba Feed,Pulse,0.0,5.0,1.5,24.6,7.3
