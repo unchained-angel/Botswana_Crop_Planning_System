@@ -1,61 +1,61 @@
-month_number,month,crop,crop_category,score,avg_temp,avg_rain
-1,January,Pearl Millet,Cereal,10.0,28.1,1.0
-1,January,Grain Sorghum,Cereal,10.0,28.1,1.0
-1,January,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,28.1,1.0
-1,January,Bambara Groundnut,Pulse,9.32,28.1,1.0
-1,January,Safflower,Oilseed,6.59,28.1,1.0
-2,February,Pearl Millet,Cereal,10.0,27.4,1.5
-2,February,Grain Sorghum,Cereal,10.0,27.4,1.5
-2,February,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,27.4,1.5
-2,February,Bambara Groundnut,Pulse,9.75,27.4,1.5
-2,February,Safflower,Oilseed,7.17,27.4,1.5
-3,March,Pearl Millet,Cereal,9.3,24.7,0.5
-3,March,Grain Sorghum,Cereal,8.95,24.7,0.5
-3,March,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.95,24.7,0.5
-3,March,Bambara Groundnut,Pulse,8.6,24.7,0.5
-3,March,Safflower,Oilseed,8.11,24.7,0.5
-4,April,Pearl Millet,Cereal,8.38,19.4,3.6
-4,April,Grain Sorghum,Cereal,8.93,19.4,3.6
-4,April,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.93,19.4,3.6
-4,April,Bambara Groundnut,Pulse,9.44,19.4,3.6
-4,April,Safflower,Oilseed,10.0,19.4,3.6
-5,May,Pearl Millet,Cereal,6.02,15.2,0.0
-5,May,Grain Sorghum,Cereal,6.43,15.2,0.0
-5,May,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.43,15.2,0.0
-5,May,Bambara Groundnut,Pulse,4.51,15.2,0.0
-5,May,Safflower,Oilseed,8.6,15.2,0.0
-6,June,Pearl Millet,Cereal,5.24,13.4,0.0
-6,June,Grain Sorghum,Cereal,5.74,13.4,0.0
-6,June,Mennonite Sweet Sorghum,Dual-Purpose Cereal,5.74,13.4,0.0
-6,June,Bambara Groundnut,Pulse,0.0,13.4,0.0
-6,June,Safflower,Oilseed,7.91,13.4,0.0
-7,July,Pearl Millet,Cereal,5.72,14.5,0.1
-7,July,Grain Sorghum,Cereal,6.16,14.5,0.1
-7,July,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.16,14.5,0.1
-7,July,Bambara Groundnut,Pulse,0.0,14.5,0.1
-7,July,Safflower,Oilseed,8.39,14.5,0.1
-8,August,Pearl Millet,Cereal,6.51,16.4,0.5
-8,August,Grain Sorghum,Cereal,6.87,16.4,0.5
-8,August,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.87,16.4,0.5
-8,August,Bambara Groundnut,Pulse,5.51,16.4,0.5
-8,August,Safflower,Oilseed,8.6,16.4,0.5
-9,September,Pearl Millet,Cereal,8.68,21.5,0.5
-9,September,Grain Sorghum,Cereal,8.78,21.5,0.5
-9,September,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.78,21.5,0.5
-9,September,Bambara Groundnut,Pulse,8.6,21.5,0.5
-9,September,Safflower,Oilseed,8.6,21.5,0.5
-10,October,Pearl Millet,Cereal,10.0,23.3,1.5
-10,October,Grain Sorghum,Cereal,10.0,23.3,1.5
-10,October,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,23.3,1.5
-10,October,Bambara Groundnut,Pulse,10.0,23.3,1.5
-10,October,Safflower,Oilseed,10.0,23.3,1.5
-11,November,Pearl Millet,Cereal,10.0,23.9,3.7
-11,November,Grain Sorghum,Cereal,10.0,23.9,3.7
-11,November,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,23.9,3.7
-11,November,Bambara Groundnut,Pulse,10.0,23.9,3.7
-11,November,Safflower,Oilseed,10.0,23.9,3.7
-12,December,Pearl Millet,Cereal,10.0,25.9,1.7
-12,December,Grain Sorghum,Cereal,10.0,25.9,1.7
-12,December,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,25.9,1.7
-12,December,Bambara Groundnut,Pulse,10.0,25.9,1.7
-12,December,Safflower,Oilseed,8.44,25.9,1.7
+month_number,month,crop,crop_category,weather_score,soil_score,final_score,avg_temp,avg_rain
+1,January,Pearl Millet,Cereal,10.0,10.0,10.0,28.1,1.0
+1,January,Grain Sorghum,Cereal,10.0,10.0,10.0,28.1,1.0
+1,January,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,10.0,10.0,28.1,1.0
+1,January,Bambara Groundnut,Pulse,9.32,10.0,9.52,28.1,1.0
+1,January,Safflower,Oilseed,6.59,8.6,7.19,28.1,1.0
+2,February,Pearl Millet,Cereal,10.0,10.0,10.0,27.4,1.5
+2,February,Grain Sorghum,Cereal,10.0,10.0,10.0,27.4,1.5
+2,February,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,10.0,10.0,27.4,1.5
+2,February,Bambara Groundnut,Pulse,9.75,10.0,9.83,27.4,1.5
+2,February,Safflower,Oilseed,7.17,8.6,7.6,27.4,1.5
+3,March,Pearl Millet,Cereal,9.3,10.0,9.51,24.7,0.5
+3,March,Grain Sorghum,Cereal,8.95,10.0,9.26,24.7,0.5
+3,March,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.95,10.0,9.26,24.7,0.5
+3,March,Bambara Groundnut,Pulse,8.6,10.0,9.02,24.7,0.5
+3,March,Safflower,Oilseed,8.11,8.6,8.25,24.7,0.5
+4,April,Pearl Millet,Cereal,8.38,10.0,8.87,19.4,3.6
+4,April,Grain Sorghum,Cereal,8.93,10.0,9.25,19.4,3.6
+4,April,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.93,10.0,9.25,19.4,3.6
+4,April,Bambara Groundnut,Pulse,9.44,10.0,9.61,19.4,3.6
+4,April,Safflower,Oilseed,10.0,8.6,9.58,19.4,3.6
+5,May,Pearl Millet,Cereal,6.02,10.0,7.22,15.2,0.0
+5,May,Grain Sorghum,Cereal,6.43,10.0,7.5,15.2,0.0
+5,May,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.43,10.0,7.5,15.2,0.0
+5,May,Bambara Groundnut,Pulse,4.51,10.0,6.16,15.2,0.0
+5,May,Safflower,Oilseed,8.6,8.6,8.6,15.2,0.0
+6,June,Pearl Millet,Cereal,5.24,10.0,6.67,13.4,0.0
+6,June,Grain Sorghum,Cereal,5.74,10.0,7.02,13.4,0.0
+6,June,Mennonite Sweet Sorghum,Dual-Purpose Cereal,5.74,10.0,7.02,13.4,0.0
+6,June,Bambara Groundnut,Pulse,0.0,10.0,3.0,13.4,0.0
+6,June,Safflower,Oilseed,7.91,8.6,8.12,13.4,0.0
+7,July,Pearl Millet,Cereal,5.72,10.0,7.0,14.5,0.1
+7,July,Grain Sorghum,Cereal,6.16,10.0,7.31,14.5,0.1
+7,July,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.16,10.0,7.31,14.5,0.1
+7,July,Bambara Groundnut,Pulse,0.0,10.0,3.0,14.5,0.1
+7,July,Safflower,Oilseed,8.39,8.6,8.46,14.5,0.1
+8,August,Pearl Millet,Cereal,6.51,10.0,7.56,16.4,0.5
+8,August,Grain Sorghum,Cereal,6.87,10.0,7.81,16.4,0.5
+8,August,Mennonite Sweet Sorghum,Dual-Purpose Cereal,6.87,10.0,7.81,16.4,0.5
+8,August,Bambara Groundnut,Pulse,5.51,10.0,6.86,16.4,0.5
+8,August,Safflower,Oilseed,8.6,8.6,8.6,16.4,0.5
+9,September,Pearl Millet,Cereal,8.68,10.0,9.08,21.5,0.5
+9,September,Grain Sorghum,Cereal,8.78,10.0,9.15,21.5,0.5
+9,September,Mennonite Sweet Sorghum,Dual-Purpose Cereal,8.78,10.0,9.15,21.5,0.5
+9,September,Bambara Groundnut,Pulse,8.6,10.0,9.02,21.5,0.5
+9,September,Safflower,Oilseed,8.6,8.6,8.6,21.5,0.5
+10,October,Pearl Millet,Cereal,10.0,10.0,10.0,23.3,1.5
+10,October,Grain Sorghum,Cereal,10.0,10.0,10.0,23.3,1.5
+10,October,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,10.0,10.0,23.3,1.5
+10,October,Bambara Groundnut,Pulse,10.0,10.0,10.0,23.3,1.5
+10,October,Safflower,Oilseed,10.0,8.6,9.58,23.3,1.5
+11,November,Pearl Millet,Cereal,10.0,10.0,10.0,23.9,3.7
+11,November,Grain Sorghum,Cereal,10.0,10.0,10.0,23.9,3.7
+11,November,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,10.0,10.0,23.9,3.7
+11,November,Bambara Groundnut,Pulse,10.0,10.0,10.0,23.9,3.7
+11,November,Safflower,Oilseed,10.0,8.6,9.58,23.9,3.7
+12,December,Pearl Millet,Cereal,10.0,10.0,10.0,25.9,1.7
+12,December,Grain Sorghum,Cereal,10.0,10.0,10.0,25.9,1.7
+12,December,Mennonite Sweet Sorghum,Dual-Purpose Cereal,10.0,10.0,10.0,25.9,1.7
+12,December,Bambara Groundnut,Pulse,10.0,10.0,10.0,25.9,1.7
+12,December,Safflower,Oilseed,8.44,8.6,8.49,25.9,1.7
